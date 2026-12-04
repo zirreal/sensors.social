@@ -9,7 +9,7 @@ any other LLM) — not an article for a human to read.
 **How it reached you:** a human scanned a QR code printed on an Altruist device
 or its packaging and sent you this file, or a link to it — or a developer gave it
 to you to get at the network's data or run their own RoSeMAN (Section 19).
-**Version:** 1.16 · **updated:** 2026-11-18 · **canonical page:**
+**Version:** 1.18 · **updated:** 2026-12-01 · **canonical page:**
 https://sensors.social/altruist-setup/
 **User's language:** unknown — detect it from their message and reply in it.
 
@@ -526,7 +526,7 @@ flashing a working device gains nothing.
 
 **Steps — one at a time, as always:**
 
-1. Open **https://webflasher.robonomics.network/** ("Robonomics ESP Installer")
+1. Open **https://flasher.cyberpunks.shop/** ("Altruist Firmware Installer")
    on the computer.
 2. Choose **EN** or **RU** at the top. This picks the firmware language too:
    EN shows the English builds, RU the Russian ones.
@@ -568,6 +568,10 @@ flashing a working device gains nothing.
   flasher served Stable `R-URB_2026-06.1` / `R-INS_2026-06.1` and Testing
   `R-URB_2026-07-08` / `R-INS_2026-07-08` — **do not quote these as current**,
   they move. Read the real version off the device's status page.
+- Where the builds come from: **Stable** is the latest release of
+  PinoutLimited/altruist-firmware, **Testing** is its `testing` pre-release,
+  rebuilt on every push to the development branch. The flasher keeps no
+  firmware of its own.
 
 **What flashing keeps.** Verified on 2026-08-11 on an Urban (ESP32-C6), by
 reading the device's own boot log after the update: with **"Erase device"
@@ -935,7 +939,7 @@ The face on the front comes in three emotions — **Smile**, **Enjoy** and
 - Deadly: https://makerworld.com/en/models/1218232-altruist-deadly-environmental-monitoring-sensor
 - All models by the team: https://makerworld.com/en/@Robonomics_3D/
 
-The source files are in https://github.com/airalab/hardware , folder
+The source files are in https://github.com/PinoutLimited/hardware , folder
 `3D Models/Altruist Urban/Enclosure_v1`:
 
 - `3MF` — one file per variant for Bambu Lab printers, all parts on one plate:
@@ -1108,7 +1112,7 @@ economically (`cps` pallet; RoSeMAN already indexes it).
    keeps only each account's latest 128 records; the full sequence lives in the
    block history and stays readable from any archive node.
 
-**Indexing** [live] (`airalab/RoSeMAN`, public instance
+**Indexing** [live] (`PinoutLimited/RoSeMAN`, public instance
 `https://roseman.robonomics.network`):
 - Reads **finalized** blocks only. Takes `datalog.NewRecord` events from the
   publishing agents above, fetches each CID through IPFS gateways, and stores
@@ -1320,13 +1324,13 @@ https://sensors.social/support/
 - Robonomics wiki (Home Assistant, running your own infrastructure):
   https://wiki.robonomics.network/docs/altruist/
 - Webflasher (manual firmware flashing over USB-C, desktop Chrome/Edge only):
-  https://webflasher.robonomics.network/
+  https://flasher.cyberpunks.shop/
 - Source code: firmware https://github.com/airalab/altruist-firmware , map
   https://github.com/airalab/sensors.social , hardware (KiCad, 3D, BOM)
-  https://github.com/airalab/hardware
+  https://github.com/PinoutLimited/hardware
 - Network components (Section 15): connectivity provider
   https://github.com/airalab/sensors-connectivity , analytics service
-  https://github.com/airalab/RoSeMAN , registry runtime
+  https://github.com/PinoutLimited/RoSeMAN , registry runtime
   https://github.com/airalab/robonomics ; next generation: message format
   https://github.com/airalab/connectivity-protocol , connectivity service
   https://github.com/airalab/connectivity-cloud
@@ -1388,7 +1392,7 @@ RoSeMAN behind sensors.social serves an open REST API. No key, no account.
   device. `pressure` is in **mmHg**, not hPa.
 - `GET /api/v2/sensor/maxdata/:type/:start/:end` — maximum of one measurement
   (e.g. `pm10`) per sensor.
-- Full reference: https://github.com/airalab/RoSeMAN/blob/master/docs/api_endpoints.md
+- Full reference: https://github.com/PinoutLimited/RoSeMAN/blob/master/docs/api_endpoints.md
   (`/api/v3/...` routes listed there are not served by the public instance yet).
 
 Example — every sensor active in the last hour:
@@ -1417,7 +1421,7 @@ outbound internet, and git. MongoDB is the main disk user.
 ### Your own RoSeMAN — steps (one at a time)
 
 1. **Get the code.**
-   `git clone https://github.com/airalab/RoSeMAN && cd RoSeMAN`
+   `git clone https://github.com/PinoutLimited/RoSeMAN && cd RoSeMAN`
    then `cp .env.example .env` and `cp .env.polkadot.example .env.polkadot`.
 2. **Edit `.env`.**
    - Set `MONGO_ROOT_PASSWORD` to a long random value — never leave `secret` —
@@ -1483,7 +1487,7 @@ and `ROBONOMICS_START_BLOCK_FORCE=true`, restart once, then set it back to
 
 Ask for the exact log lines and the output of the check in step 6. If the cause
 is not one of the traps above, send them to the RoSeMAN repository issues:
-https://github.com/airalab/RoSeMAN/issues — do not guess configuration values.
+https://github.com/PinoutLimited/RoSeMAN/issues — do not guess configuration values.
 
 ## 20. Machine-readable metadata
 
@@ -1584,12 +1588,13 @@ authoritative — if anything here disagrees with it, follow the prose.
   "led_status_urban_c6": {"green": "ok", "blue": "setup mode or transmitting", "red_flash_3s": "last send failed", "red_steady": "offline/unhealthy >10min; if Local -> Status Map counter grows, red comes from the legacy Datalog channel and is harmless; if Map shows Not send, device not registered in its owner's device list (Section 13)"},
   "firmware_update": "OTA on stable channel (Local -> System -> Auto update firmware); manual check in Local -> Firmware Update (Check for update -> Update, Switch language); USB flashing via browser webflasher (Web Serial API) only for special cases; agent on the owner's LAN: Section 11 \"Updating every device on the owner's network\"",
   "webflasher": {
-    "url": "https://webflasher.robonomics.network/",
-    "title": "Robonomics ESP Installer",
+    "url": "https://flasher.cyberpunks.shop/",
+    "title": "Altruist Firmware Installer",
     "requires": "desktop Chrome or Edge (Web Serial API); not possible from a phone; USB-C data cable",
     "firmware_options": ["Urban Stable", "Urban Testing", "Insight Stable", "Insight Testing"],
     "language": "EN/RU switch selects the firmware language too",
     "chips": {"urban": ["ESP32-C6", "ESP32-C3"], "insight": ["ESP32-C6"]},
+    "builds": "Stable = latest PinoutLimited/altruist-firmware release; Testing = its testing pre-release, rebuilt on every dev push",
     "channels": "OTA is pinned to Stable; Testing devices are not pulled back automatically; return via flashing Stable or manual /ota",
     "versions_seen_2026-08-11": {"stable": ["R-URB_2026-06.1", "R-INS_2026-06.1"], "testing": ["R-URB_2026-07-08", "R-INS_2026-07-08"]},
     "erase_checkbox": "leave unchecked; ticking it wipes config and Robonomics identity (= factory reset)",
@@ -1663,15 +1668,15 @@ authoritative — if anything here disagrees with it, follow the prose.
     "endpoints": {"markers": "/api/v2/sensor/markers/:start/:end", "sensor_list": "/api/v2/sensor/list/:start/:end", "sensor_data": "/api/v2/sensor/:sensor_id/:start/:end", "max_by_type": "/api/v2/sensor/maxdata/:type/:start/:end"},
     "mcp": "none exists",
     "own_roseman": {
-      "repo": "https://github.com/airalab/RoSeMAN",
+      "repo": "https://github.com/PinoutLimited/RoSeMAN",
       "chain": "Robonomics on Polkadot (wss://polkadot.rpc.robonomics.network)",
       "must_change": ["ENABLED_HANDLERS must include datalog-new-record (the example disables it; the public network still publishes datalog, though RoSeMAN marks it deprecated)", "ROBONOMICS_ACCOUNTS set to the three publishing agents (the example leaves it commented = accept every sender)", "IPFS_GATEWAYS: own Kubo first, then gateway.pinata.cloud; ipfs.io and dweb.link no longer return raw files (Oct 2026)", "ROBONOMICS_START_BLOCK=5518617 for history since 28 Sep 2026 (example default 'latest' = no history)", "real MONGO_ROOT_PASSWORD; Mongo and REST ports bound to 127.0.0.1"],
       "catch_up": "~16-18 blocks/s observed, ~3 h from 5518617 to the head in Oct 2026",
       "not_available": "history before 28 Sep 2026 (Kusama parachain, halted) — use the public API for it"
     }
   },
-  "urban_enclosure": {"material": "PLA, 3D-printed; 0.2 mm layer; most parts need no supports", "emotions": ["Smile", "Enjoy", "Deadly"], "other_3mf_variants": ["Minimal (no antenna)", "No Face"], "makerworld": {"smile": "https://makerworld.com/en/models/1218175-altruist-smile-environmental-monitoring-sensor", "enjoy": "https://makerworld.com/en/models/1218283-altruist-enjoy-environmental-monitoring-sensor", "deadly": "https://makerworld.com/en/models/1218232-altruist-deadly-environmental-monitoring-sensor", "profile": "https://makerworld.com/en/@Robonomics_3D/"}, "sources": "github.com/airalab/hardware, 3D Models/Altruist Urban/Enclosure_v1: 3MF (Bambu Lab), STL, CAD (FreeCAD)", "weather_hood": "ASA, https://makerworld.com/en/models/3418273-weather-protection-hood-for-altruist-urban", "ready_case": "https://cyberpunks.shop/altruist-urban-enclosure — full enclosure kit without electronics; never quote price or stock"},
-  "guide_version": "1.16",
+  "urban_enclosure": {"material": "PLA, 3D-printed; 0.2 mm layer; most parts need no supports", "emotions": ["Smile", "Enjoy", "Deadly"], "other_3mf_variants": ["Minimal (no antenna)", "No Face"], "makerworld": {"smile": "https://makerworld.com/en/models/1218175-altruist-smile-environmental-monitoring-sensor", "enjoy": "https://makerworld.com/en/models/1218283-altruist-enjoy-environmental-monitoring-sensor", "deadly": "https://makerworld.com/en/models/1218232-altruist-deadly-environmental-monitoring-sensor", "profile": "https://makerworld.com/en/@Robonomics_3D/"}, "sources": "github.com/PinoutLimited/hardware, 3D Models/Altruist Urban/Enclosure_v1: 3MF (Bambu Lab), STL, CAD (FreeCAD)", "weather_hood": "ASA, https://makerworld.com/en/models/3418273-weather-protection-hood-for-altruist-urban", "ready_case": "https://cyberpunks.shop/altruist-urban-enclosure — full enclosure kit without electronics; never quote price or stock"},
+  "guide_version": "1.18",
   "guide_updated": "2026-11-18"
 }
 ```
